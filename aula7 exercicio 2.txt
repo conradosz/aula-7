@@ -1,0 +1,34 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <time.h>
+
+int numero();
+
+int main() {
+    int n1, n2, respostaUsuario, somaCorreta;
+
+
+    srand(time(NULL));
+
+     n1 = numero();
+    n2 = numero();
+
+    somaCorreta = n1 + n2;
+
+    printf("--- DESAFIO DE MATEMÁTICA ---\n");
+    printf("Quanto e %d + %d? ", n1, n2);
+    scanf("%d", &respostaUsuario);
+
+ 
+    if (respostaUsuario == somaCorreta) {
+        printf("\nParabens! Voce acertou.\n");
+    } else {
+        printf("\nQue pena! O resultado correto era: %d\n", somaCorreta);
+    }
+
+    return 0;
+}
+
+int numero() {
+    return rand() % 10;
+}
